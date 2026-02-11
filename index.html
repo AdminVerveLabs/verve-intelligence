@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venture Intelligence — Early Access</title>
+<meta name="description" content="Institutional-grade market analysis in 15 minutes. Get early access to Venture Intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #151A2D;
+    --charcoal: #1a1a1a;
+    --gold: #C9A227;
+    --gold-light: #d4af37;
+    --cream: #FAF9F6;
+    --cream-dark: #f0efeb;
+    --text-primary: #ffffff;
+    --text-muted: rgba(255,255,255,0.5);
+    --text-dim: rgba(255,255,255,0.25);
+    --serif: 'Libre Baskerville', Georgia, serif;
+    --sans: 'DM Sans', 'Trebuchet MS', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--navy);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ── Ambient background ── */
+  body::before {
+    content: '';
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,162,39,0.06) 0%, transparent 70%);
+    top: -100px;
+    right: -150px;
+    z-index: 0;
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,162,39,0.04) 0%, transparent 70%);
+    bottom: -120px;
+    left: -100px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    padding: 48px 24px;
+  }
+
+  /* ── Brand mark ── */
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 56px;
+    animation: fadeDown 0.8s ease-out both;
+  }
+
+  .brand-box {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    border: 2px solid #fff;
+    padding: 10px 13px;
+  }
+
+  .brand-letter {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1;
+  }
+
+  .brand-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    align-self: center;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+
+  .brand-text span {
+    font-family: var(--sans);
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .brand-v { font-size: 9px; }
+  .brand-i { font-size: 7.5px; }
+
+  /* ── Hero copy ── */
+  .hero {
+    text-align: center;
+    margin-bottom: 44px;
+    animation: fadeUp 0.8s ease-out 0.15s both;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  /* ── Form ── */
+  .form-wrapper {
+    animation: fadeUp 0.8s ease-out 0.3s both;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field.full {
+    grid-column: 1 / -1;
+  }
+
+  .field label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .field input {
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    padding: 13px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: #fff;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .field input::placeholder {
+    color: var(--text-dim);
+  }
+
+  .field input:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.07);
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 6px;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    background: var(--gold);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+    position: relative;
+  }
+
+  .submit-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .submit-btn:active {
+    transform: translateY(0);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .submit-btn .spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(26,26,26,0.2);
+    border-top-color: var(--charcoal);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    margin: 0 auto;
+  }
+
+  .submit-btn.loading .btn-text { display: none; }
+  .submit-btn.loading .spinner { display: block; }
+
+  /* ── Fine print ── */
+  .note {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-top: 20px;
+    line-height: 1.5;
+  }
+
+  /* ── Success state ── */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .success-msg.show {
+    display: block;
+    animation: fadeUp 0.5s ease-out both;
+  }
+
+  .success-check {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(201,162,39,0.12);
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 24px;
+  }
+
+  .success-msg h2 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+
+  .success-msg p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    position: fixed;
+    bottom: 24px;
+    text-align: center;
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    z-index: 1;
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 540px) {
+    .container { padding: 40px 20px; }
+    .hero h1 { font-size: 1.65rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .brand { margin-bottom: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Brand -->
+  <div class="brand">
+    <div class="brand-box">
+      <span class="brand-letter">V</span>
+      <span class="brand-dot"></span>
+      <span class="brand-letter">I</span>
+    </div>
+    <div class="brand-text">
+      <span class="brand-v">Venture</span>
+      <span class="brand-i">Intelligence</span>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Know if your idea has <em>legs</em> before you leap</h1>
+    <p>Institutional-grade market analysis in 15 minutes. We're launching soon — join the waitlist for early access.</p>
+  </div>
+
+  <!-- Form -->
+  <div class="form-wrapper" id="formWrapper">
+    <form id="waitlistForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName" placeholder="Jane" required>
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName" placeholder="Smith" required>
+        </div>
+        <div class="field full">
+          <label for="title">Title / Role</label>
+          <input type="text" id="title" name="title" placeholder="Founder, Investor, Product Lead...">
+        </div>
+        <div class="field full">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="jane@company.com" required>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span class="btn-text">Request Early Access</span>
+        <span class="spinner"></span>
+      </button>
+    </form>
+    <p class="note">No spam. We'll only email you when we launch.</p>
+  </div>
+
+  <!-- Success -->
+  <div class="success-msg" id="successMsg">
+    <div class="success-check">✓</div>
+    <h2>You're on the list</h2>
+    <p>We'll reach out as soon as early access opens. Keep an eye on your inbox.</p>
+  </div>
+
+</div>
+
+<div class="footer">© 2025 Venture Intelligence</div>
+
+<script>
+  // ─────────────────────────────────────────────
+  // GOOGLE SHEETS INTEGRATION
+  // ─────────────────────────────────────────────
+  // 1. Create a Google Sheet with columns: Timestamp | First Name | Last Name | Title | Email
+  // 2. Go to Extensions → Apps Script
+  // 3. Paste this code and deploy as Web App (execute as "Me", access "Anyone"):
+  //
+  //   function doPost(e) {
+  //     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  //     var data = JSON.parse(e.postData.contents);
+  //     sheet.appendRow([
+  //       new Date(),
+  //       data.firstName,
+  //       data.lastName,
+  //       data.title,
+  //       data.email
+  //     ]);
+  //     return ContentService
+  //       .createTextOutput(JSON.stringify({ status: 'ok' }))
+  //       .setMimeType(ContentService.MimeType.JSON);
+  //   }
+  //
+  // 4. Copy the Web App URL and paste it below:
+  // ─────────────────────────────────────────────
+
+  const GOOGLE_SHEET_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+  const form = document.getElementById('waitlistForm');
+  const btn = document.getElementById('submitBtn');
+  const formWrapper = document.getElementById('formWrapper');
+  const successMsg = document.getElementById('successMsg');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const title = document.getElementById('title').value.trim();
+    const email = document.getElementById('email').value.trim();
+
+    if (!firstName || !lastName || !email) {
+      // Simple shake on empty required fields
+      form.querySelectorAll('input[required]').forEach(input => {
+        if (!input.value.trim()) {
+          input.style.borderColor = '#e74c3c';
+          setTimeout(() => input.style.borderColor = '', 1500);
+        }
+      });
+      return;
+    }
+
+    // Basic email check
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      const emailInput = document.getElementById('email');
+      emailInput.style.borderColor = '#e74c3c';
+      setTimeout(() => emailInput.style.borderColor = '', 1500);
+      return;
+    }
+
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    try {
+      if (GOOGLE_SHEET_URL && !GOOGLE_SHEET_URL.includes('YOUR_')) {
+        await fetch(GOOGLE_SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ firstName, lastName, title, email })
+        });
+      } else {
+        // Demo mode — just log to console
+        console.log('Waitlist signup:', { firstName, lastName, title, email });
+        await new Promise(r => setTimeout(r, 800));
+      }
+
+      // Show success
+      formWrapper.style.display = 'none';
+      successMsg.classList.add('show');
+
+    } catch (err) {
+      console.error('Submission error:', err);
+      btn.classList.remove('loading');
+      btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
